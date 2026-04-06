@@ -85,13 +85,13 @@ class Room {
     // 移动背景（增加距离）
     this.distance += this.speed;
 
-    // 生成障碍物
-    if (this.frameCount % 90 === 0) {
-      const height = 30 + Math.random() * 50;
+    // 生成障碍物（降低难度：减少频率，降低高度）
+    if (this.frameCount % 120 === 0) {
+      const height = 20 + Math.random() * 30;  // 高度从 30-80 改为 20-50
       this.obstacles.push({
         x: 900,
         height: height,
-        width: 30
+        width: 25
       });
     }
 
@@ -227,7 +227,7 @@ function handleJump(ws, data) {
 
   const { player } = roomInfo;
   if (!player.isJumping && player.alive) {
-    player.vy = -15;
+    player.vy = -18;  // 跳跃力度从 -15 改为 -18，跳得更高
     player.isJumping = true;
   }
 }
